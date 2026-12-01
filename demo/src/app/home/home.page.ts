@@ -1,5 +1,5 @@
-import { ScreenshotEvent } from '@rdlabo/capacitor-screenshot-event';
-import {Component, NgZone} from '@angular/core';
+import {Component, inject, NgZone} from '@angular/core';
+import {FormsModule} from '@angular/forms';
 import {
   IonHeader,
   IonToolbar,
@@ -10,9 +10,9 @@ import {
   IonLabel,
   IonToggle, IonIcon
 } from '@ionic/angular/standalone';
+import { ScreenshotEvent } from '@rdlabo/capacitor-screenshot-event';
 import {addIcons} from 'ionicons';
 import {checkmarkCircle} from 'ionicons/icons';
-import {FormsModule} from '@angular/forms';
 
 
 @Component({
@@ -24,14 +24,15 @@ import {FormsModule} from '@angular/forms';
 export class HomePage {
     isEnabled = false;
     didNoticed = false;
-    constructor(private zone: NgZone) {
+    private readonly zone = inject(NgZone);
+    constructor() {
         ScreenshotEvent.addListener('userDidTakeScreenshot', () => {
             this.zone.run(() => (this.didNoticed = true));
         });
         addIcons({ checkmarkCircle });
     }
 
-    initialize(event: CustomEvent) {
+    initialize(event: CustomEvent): void {
         this.didNoticed = false;
         if (event.detail.checked) {
             ScreenshotEvent.startWatchEvent().then(() => console.log('startWatchEvent'))
