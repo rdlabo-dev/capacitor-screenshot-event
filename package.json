@@ -1,7 +1,7 @@
 {
   "name": "@rdlabo/capacitor-screenshot-event",
   "private": false,
-  "version": "8.0.0",
+  "version": "9.0.0",
   "description": "Notification that user shot screenshot",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
